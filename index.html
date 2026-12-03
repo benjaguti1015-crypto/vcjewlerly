@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VC Joyas · Datos de pago</title>
+<meta name="theme-color" content="#b9a0b5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#b9a0b5; --card:#f6eff4; --gold:#d8bd7e; --brown:#7a5c3a; --line:#e6d7c4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;background:var(--bg);font-family:Montserrat,sans-serif;
+    display:flex;justify-content:center;padding:40px 20px 32px;color:var(--brown);
+  }
+  main{width:100%;max-width:420px;text-align:center}
+  h1{font-family:"Playfair Display",serif;font-weight:500;color:#f3ede6;font-size:3.4rem;line-height:1}
+  h1 em{display:block;color:var(--gold);font-size:3.2rem}
+  .card{position:relative;background:var(--card);border-radius:28px;padding:36px 22px 22px;margin-top:28px;box-shadow:0 10px 30px rgba(60,30,60,.18)}
+  .logo{
+    position:absolute;top:-34px;right:-10px;width:78px;height:78px;border-radius:50%;
+    background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2);
+    font-family:"Playfair Display",serif;font-size:1.9rem;color:#222;letter-spacing:-2px
+  }
+  .logo small{position:absolute;bottom:13px;font-family:Montserrat;font-size:.45rem;letter-spacing:4px}
+  .label{color:var(--gold);font-weight:700;font-size:1.1rem;margin-bottom:6px}
+  .row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;text-align:left
+  }
+  .row span{display:block;font-size:.7rem;color:#a48d72;font-weight:500}
+  .row b{font-size:1.05rem;word-break:break-all}
+  hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+  button{
+    font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-weight:700;
+    background:var(--brown);color:#fff;padding:8px 12px;font-size:.8rem;flex-shrink:0;transition:background .2s
+  }
+  button.ok{background:#4f8a5b}
+  .all{width:100%;padding:16px;font-size:1rem;margin-top:14px;border-radius:14px;background:var(--gold);color:#4a3520}
+  .all.ok{background:#4f8a5b;color:#fff}
+  .hint{color:#fff;font-size:.8rem;margin-top:18px;opacity:.9}
+</style>
+</head>
+<body>
+<main>
+  <h1>Datos de <em>pago</em></h1>
+
+  <section class="card">
+    <div class="logo">VC<small>JOYAS</small></div>
+
+    <p class="label">Titular de la cuenta</p>
+    <div class="row"><div><span>Nombre</span><b>Veronica Casanueva</b></div><button data-copy="Veronica Casanueva">Copiar</button></div>
+    <div class="row"><div><span>RUT</span><b>21.240.520-5</b></div><button data-copy="21.240.520-5">Copiar</button></div>
+
+    <hr>
+
+    <p class="label">Cuenta Vista</p>
+    <div class="row"><div><span>Banco</span><b>Mercado Pago</b></div><button data-copy="Mercado Pago">Copiar</button></div>
+    <div class="row"><div><span>N° de cuenta</span><b>1073519763</b></div><button data-copy="1073519763">Copiar</button></div>
+    <div class="row"><div><span>Correo</span><b>mariavecs76@gmail.com</b></div><button data-copy="mariavecs76@gmail.com">Copiar</button></div>
+
+    <button class="all" id="all">Copiar todos los datos</button>
+  </section>
+
+  <p class="hint">Copia los datos y pégalos en tu app del banco para transferir 💜</p>
+</main>
+
+<script>
+  const ALL = `Veronica Casanueva
+21.240.520-5
+Mercado Pago
+Cuenta Vista
+1073519763
+mariavecs76@gmail.com`;
+
+  async function copy(text, btn){
+    try{ await navigator.clipboard.writeText(text); }
+    catch{
+      const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);
+      t.select();document.execCommand('copy');t.remove();
+    }
+    const old=btn.textContent;btn.textContent='¡Copiado!';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent=old;btn.classList.remove('ok')},1500);
+  }
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,b));
+  document.getElementById('all').onclick=e=>copy(ALL,e.currentTarget);
+</script>
+</body>
+</html>
